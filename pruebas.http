@@ -1,0 +1,41 @@
+### Reporte válido con alerta (encima del Helipuerto, Z01)
+POST http://localhost:8080/drones
+Content-Type: application/json
+
+{ "id": "DRN105", "latitud": -34.6037, "longitud": -58.3816, "altura": 45 }
+
+### Actualiza el mismo dron, lejos de todo -> alerta null
+POST http://localhost:8080/drones
+Content-Type: application/json
+
+{ "id": "DRN105", "latitud": -34.6500, "longitud": -58.4500, "altura": 30 }
+
+### Por encima de la alturaMaxima -> alerta null
+POST http://localhost:8080/drones
+Content-Type: application/json
+
+{ "id": "DRN200", "latitud": -34.6060, "longitud": -58.3850, "altura": 150 }
+
+### id inválido -> 400 { guardado: false }
+POST http://localhost:8080/drones
+Content-Type: application/json
+
+{ "id": "DRN1", "latitud": -34.6037, "longitud": -58.3816, "altura": 45 }
+
+### altura negativa -> 400
+POST http://localhost:8080/drones
+Content-Type: application/json
+
+{ "id": "DRN300", "latitud": -34.6037, "longitud": -58.3816, "altura": -5 }
+
+### latitud como string -> 400
+POST http://localhost:8080/drones
+Content-Type: application/json
+
+{ "id": "DRN301", "latitud": "-34.6037", "longitud": -58.3816, "altura": 10 }
+
+### Listar drones
+GET http://localhost:8080/drones
+
+### Listar zonas
+GET http://localhost:8080/zonas
